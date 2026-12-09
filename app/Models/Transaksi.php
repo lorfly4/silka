@@ -73,7 +73,7 @@ class Transaksi extends Model
 
     public function isPemasukan()
     {
-        return $this->jenis === self::JENIS_PEMASUKAN;
+        return strcasecmp((string) $this->jenis, self::JENIS_PEMASUKAN) === 0;
     }
 
     public function getSignedEffectAttribute()

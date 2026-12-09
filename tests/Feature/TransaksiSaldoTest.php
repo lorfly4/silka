@@ -293,6 +293,14 @@ class TransaksiSaldoTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
+    public function jenis_pemasukan_dengan_huruf_kapital_tetap_dikenali()
+    {
+        $transaksi = new Transaksi(['jenis' => 'Pemasukan']);
+
+        $this->assertTrue($transaksi->isPemasukan());
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function urutan_default_tanggal_terbaru_lalu_id_terbaru()
     {
         Transaksi::create($this->payload(['tanggal' => '2026-01-10', 'keterangan' => 'A']));
