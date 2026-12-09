@@ -36,8 +36,8 @@
                         <label for="jenis">Jenis</label>
                         <select name="jenis" id="jenis" class="form-control">
                             <option value="">Semua</option>
-                            <option value="pemasukan" {{ request('jenis') == 'pemasukan' ? 'selected' : '' }}>Pemasukan</option>
-                            <option value="pengeluaran" {{ request('jenis') == 'pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
+                            <option value="pemasukan" {{ request('jenis') == 'Pemasukan' ? 'selected' : '' }}>Pemasukan</option>
+                            <option value="pengeluaran" {{ request('jenis') == 'Pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
                         </select>
                     </div>
                     <div class="form-group">
