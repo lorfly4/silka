@@ -266,6 +266,33 @@ class TransaksiSaldoTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
+    public function filter_jenis_pemasukan_dan_pengeluaran_di_index()
+    {
+        Transaksi::create($this->payload([
+            'jenis' => 'pemasukan',
+            'keterangan' => 'Transaksi pemasukan',
+        ]));
+        Transaksi::create($this->payload([
+            'jenis' => 'pengeluaran',
+            'keterangan' => 'Transaksi pengeluaran',
+        ]));
+
+        $this->actingAs($this->user)
+            ->get(route('transaksi.index', ['jenis' => 'pemasukan']))
+            ->assertOk()
+            ->assertSee('Transaksi pemasukan')
+            ->assertDontSee('Transaksi pengeluaran')
+            ->assertSee('value="pemasukan" selected', false);
+
+        $this->actingAs($this->user)
+            ->get(route('transaksi.index', ['jenis' => 'pengeluaran']))
+            ->assertOk()
+            ->assertSee('Transaksi pengeluaran')
+            ->assertDontSee('Transaksi pemasukan')
+            ->assertSee('value="pengeluaran" selected', false);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
     public function urutan_default_tanggal_terbaru_lalu_id_terbaru()
     {
         Transaksi::create($this->payload(['tanggal' => '2026-01-10', 'keterangan' => 'A']));
